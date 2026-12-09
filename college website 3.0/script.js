@@ -1,15 +1,4 @@
-/* ============================================================
-   GCET Jammu Website - Unified JavaScript (script.js)
-   Covers both Lab Assignments:
-   1. Theme Toggle (localStorage) & Mobile Navigation
-   2. Homepage Live Date/Time & Show/Hide College Info
-   3. Faculty Card Hover Interaction & Photo Gallery Lightbox
-   4. Student Registration System (localStorage, strength, duplicate check, live validation, char counter)
-   5. Advanced Login System (Roll/Email, Show/Hide Password, Remember Me, Attempt Counter, sessionStorage)
-   6. Forgot Password Feature
-   7. Student Portal (Session Guard, Edit Profile, Change Password, Marks Calculator, Logout)
-   8. Admission Form Validation & Back to Top Button
-   ============================================================ */
+
 
 document.addEventListener("DOMContentLoaded", function () {
     ensureSeedStudents();
@@ -28,9 +17,6 @@ document.addEventListener("DOMContentLoaded", function () {
     initAdmissionForm();
 });
 
-/* ------------------------------------------------------------
-   Default Demo Student Records in localStorage
-   ------------------------------------------------------------ */
 const DEFAULT_STUDENTS = [
     {
         roll: "2512011",
@@ -109,9 +95,6 @@ function ensureSeedStudents() {
     }
 }
 
-/* ------------------------------------------------------------
-   1. Light / Dark Mode Toggle (localStorage)
-   ------------------------------------------------------------ */
 function initThemeToggle() {
     const themeBtn = document.getElementById("themeButton");
     const savedTheme = localStorage.getItem("gcetTheme");
@@ -137,10 +120,6 @@ function initThemeToggle() {
         });
     }
 }
-
-/* ------------------------------------------------------------
-   2. Mobile Navigation Menu Toggle
-   ------------------------------------------------------------ */
 function initMobileMenu() {
     const menuBtn = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav") || document.querySelector("nav");
@@ -154,9 +133,6 @@ function initMobileMenu() {
     }
 }
 
-/* ------------------------------------------------------------
-   3. Back to Top Button
-   ------------------------------------------------------------ */
 function initBackToTop() {
     let backToTopBtn = document.getElementById("backToTopBtn");
     if (!backToTopBtn) {
@@ -176,9 +152,6 @@ function initBackToTop() {
     });
 }
 
-/* ------------------------------------------------------------
-   4. Show / Hide Password Toggles (Reusable)
-   ------------------------------------------------------------ */
 function initPasswordToggles() {
     const toggleButtons = document.querySelectorAll(".toggle-pass-btn");
     toggleButtons.forEach(function (btn) {
@@ -197,9 +170,6 @@ function initPasswordToggles() {
     });
 }
 
-/* ------------------------------------------------------------
-   5. Homepage Features: Live Date/Time & Show/Hide Info
-   ------------------------------------------------------------ */
 function initHomeFeatures() {
     const dateTimeEl = document.getElementById("liveDateTime");
     if (dateTimeEl) {
@@ -221,9 +191,6 @@ function initHomeFeatures() {
     }
 }
 
-/* ------------------------------------------------------------
-   6. Faculty Interactions & Gallery Lightbox
-   ------------------------------------------------------------ */
 function initFacultyInteractions() {
     const facultyCards = document.querySelectorAll(".faculty-card");
     facultyCards.forEach(function (card) {
@@ -262,9 +229,6 @@ function initGalleryLightbox() {
     });
 }
 
-/* ------------------------------------------------------------
-   7. Student Registration System (register.html)
-   ------------------------------------------------------------ */
 function evaluatePasswordStrength(pwd) {
     if (!pwd) return { label: "", cls: "" };
     const hasUpper = /[A-Z]/.test(pwd);
@@ -300,7 +264,6 @@ function initRegistrationSystem() {
         if (el) el.textContent = msg;
     };
 
-    // Character counter + live validation
     regName.addEventListener("input", function () {
         const len = regName.value.trim().length;
         regNameCount.textContent = regName.value.length + " characters";
@@ -450,10 +413,6 @@ function initRegistrationSystem() {
         });
     }
 }
-
-/* ------------------------------------------------------------
-   8. Advanced Login System (loginform.html)
-   ------------------------------------------------------------ */
 function initLoginSystem() {
     const loginBtn = document.getElementById("loginBtn");
     if (!loginBtn) return;
@@ -463,7 +422,6 @@ function initLoginSystem() {
     const rememberCheckbox = document.getElementById("rememberMe");
     const loginMessage = document.getElementById("loginMessage");
 
-    // Restore remembered username if Remember Me was used
     const remembered = localStorage.getItem("gcetRememberedUser");
     if (remembered && usernameInput) {
         usernameInput.value = remembered;
@@ -523,9 +481,6 @@ function initLoginSystem() {
     });
 }
 
-/* ------------------------------------------------------------
-   9. Forgot Password Feature (forgot-password.html)
-   ------------------------------------------------------------ */
 function initForgotPassword() {
     const verifyBtn = document.getElementById("verifyEmailBtn");
     if (!verifyBtn) return;
@@ -598,9 +553,6 @@ function initForgotPassword() {
     }
 }
 
-/* ------------------------------------------------------------
-   10. Student Portal: Session, Edit Profile, Change Password, Logout
-   ------------------------------------------------------------ */
 function initStudentPortal() {
     if (!document.body.classList.contains("dashboard-page")) return;
 
@@ -639,7 +591,7 @@ function initStudentPortal() {
 
     renderProfile(student);
 
-    // Welcome notification after login
+    
     const toast = document.getElementById("welcomeNotification");
     if (toast && sessionStorage.getItem("justLoggedIn") === "true") {
         toast.textContent = "Welcome back, " + student.name + "! You are logged in as " + student.roll + ".";
@@ -647,7 +599,6 @@ function initStudentPortal() {
         sessionStorage.removeItem("justLoggedIn");
     }
 
-    // Edit Profile
     const editBtn = document.getElementById("editProfileBtn");
     const editForm = document.getElementById("editProfileForm");
     const saveProfileBtn = document.getElementById("saveProfileBtn");
@@ -717,7 +668,6 @@ function initStudentPortal() {
         });
     }
 
-    // Change Password
     const changePassBtn = document.getElementById("changePassBtn");
     const cpStatus = document.getElementById("cpStatus");
     if (changePassBtn) {
@@ -758,7 +708,7 @@ function initStudentPortal() {
         });
     }
 
-    // Logout
+    
     const logoutBtn = document.getElementById("logoutBtn");
     if (logoutBtn) {
         logoutBtn.addEventListener("click", function () {
@@ -770,9 +720,6 @@ function initStudentPortal() {
     }
 }
 
-/* ------------------------------------------------------------
-   11. Student Marks Calculator (5 Subjects)
-   ------------------------------------------------------------ */
 function initMarksCalculator() {
     const calcBtn = document.getElementById("calculateMarksBtn");
     const resetCalcBtn = document.getElementById("resetMarksBtn");
@@ -829,9 +776,6 @@ function initMarksCalculator() {
     }
 }
 
-/* ------------------------------------------------------------
-   12. Admission Form Validation (admission.html)
-   ------------------------------------------------------------ */
 function initAdmissionForm() {
     const admissionForm = document.getElementById("admissionForm");
     if (!admissionForm) return;

@@ -972,7 +972,6 @@ body.dark-mode .menu-item a {
     }
 }
 
-/* Registration, Password Toggle, Strength, Profile Edit & Welcome Toast */
 .password-wrapper {
     display: flex;
     gap: 8px;
