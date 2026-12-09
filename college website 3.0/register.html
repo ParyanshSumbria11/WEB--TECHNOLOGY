@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | GCET Jammu</title>
+    <link rel="stylesheet" href="collegewebsite.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="logo-section">
+            <img src="https://imgs.search.brave.com/ff5zukB70PFKq2ZLllm5NkbCuciYUW7cAJPf2-rPd1M/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tYW5h/Z2UuY29sbG5vZC5j/b20vVXBsb2FkL0Nv/bnRlbnQvd2ViX2lt/Z18wXzRfNF8yMDI2/XzEwXzQ4XzYuSlBH" alt="College Logo">
+            <div>
+                <h1>Government College of Engineering and Technology, Jammu</h1>
+                <h3>(Autonomous College)</h3>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="themeButton" class="theme-toggle-btn">Dark Mode</button>
+            <a href="loginform.html" class="header-login">Login</a>
+        </div>
+    </header>
+
+    <div class="nav-wrapper">
+        <button type="button" id="menuToggle" class="menu-toggle">☰ Menu</button>
+        <nav id="mainNav">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="faculty.html">Faculty</a>
+            <a href="students.html">Students</a>
+            <a href="admission.html">Admission</a>
+            <a href="gallery.html">Photo Gallery</a>
+        </nav>
+    </div>
+
+    <main>
+        <h2>Student Registration</h2>
+        <div class="under-line"></div>
+
+        <form id="registerForm" novalidate>
+            <div class="form-group">
+                <label for="regName">Full Name:</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+                <span id="regNameCount" class="char-counter">0 characters</span>
+                <span id="regNameError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regRoll">Roll Number:</label>
+                <input type="text" id="regRoll" placeholder="e.g. CS201">
+                <span id="regRollError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Email Address:</label>
+                <input type="email" id="regEmail" placeholder="example@gcetj.ac.in">
+                <span id="regEmailError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regPhone">Mobile Number (10 digits):</label>
+                <input type="tel" id="regPhone" placeholder="Enter 10-digit mobile number">
+                <span id="regPhoneError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regBranch">Branch:</label>
+                <select id="regBranch">
+                    <option value="">-- Select Branch --</option>
+                    <option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+                    <option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+                    <option value="Electrical Engineering (EE)">Electrical Engineering (EE)</option>
+                    <option value="Mechanical Engineering (ME)">Mechanical Engineering (ME)</option>
+                    <option value="Civil Engineering (CE)">Civil Engineering (CE)</option>
+                </select>
+                <span id="regBranchError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regSemester">Semester:</label>
+                <select id="regSemester">
+                    <option value="">-- Select Semester --</option>
+                    <option value="First Semester">First Semester</option>
+                    <option value="Second Semester">Second Semester</option>
+                    <option value="Third Semester">Third Semester</option>
+                    <option value="Fourth Semester">Fourth Semester</option>
+                    <option value="Fifth Semester">Fifth Semester</option>
+                    <option value="Sixth Semester">Sixth Semester</option>
+                    <option value="Seventh Semester">Seventh Semester</option>
+                    <option value="Eighth Semester">Eighth Semester</option>
+                </select>
+                <span id="regSemesterError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="regGender" value="Male"> Male</label>
+                    <label><input type="radio" name="regGender" value="Female"> Female</label>
+                    <label><input type="radio" name="regGender" value="Other"> Other</label>
+                </div>
+                <span id="regGenderError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Password:</label>
+                <div class="password-wrapper">
+                    <input type="password" id="regPassword" placeholder="Create a password">
+                    <button type="button" class="toggle-pass-btn" data-target="regPassword">Show</button>
+                </div>
+                <div id="passwordStrength" class="strength-indicator"></div>
+                <span id="regPasswordError" class="error-text"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="regConfirmPassword">Confirm Password:</label>
+                <div class="password-wrapper">
+                    <input type="password" id="regConfirmPassword" placeholder="Re-enter password">
+                    <button type="button" class="toggle-pass-btn" data-target="regConfirmPassword">Show</button>
+                </div>
+                <span id="regConfirmError" class="error-text"></span>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-primary">Register</button>
+                <button type="button" id="regResetBtn" class="btn-secondary">Reset</button>
+            </div>
+
+            <p id="registerStatus" class="form-status"></p>
+
+            <p class="auth-links">
+                Already registered? <a href="loginform.html">Login here</a>
+            </p>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GCET Jammu. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
