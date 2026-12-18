@@ -2,13 +2,13 @@
 require_once "db.php";
 
 function sanitizeInput($data) {
-    return htmlspecialchars(trim($data), ENT_QUOTES, "UTF-8");
+    return trim($data);
 }
 
 $statusMsg = "";
 $statusType = "";
 
-
+// DELETE operation
 if (isset($_GET["delete"])) {
     $deleteId = intval($_GET["delete"]);
     if ($deleteId > 0) {
@@ -25,7 +25,7 @@ if (isset($_GET["delete"])) {
     }
 }
 
-
+// UPDATE operation
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update_admission"])) {
     $editId       = intval($_POST["id"] ?? 0);
     $student_name = sanitizeInput($_POST["student_name"] ?? "");
@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update_admission"])) 
     }
 }
 
-
+// Fetch record to edit if ?edit=id is set
 $editRecord = null;
 if (isset($_GET["edit"])) {
     $editId = intval($_GET["edit"]);
@@ -76,9 +76,12 @@ if (isset($_GET["edit"])) {
     }
 }
 
-
+// READ operation: Fetch all admission records
 $admissions = [];
-$res = $conn->query("SELECT id, student_name, roll_number, email, mobile, course, gender, created_at FROM admissions ORDER BY id DESC");
+$stmt = $conn->prepare("SELECT id, student_name, roll_number, email, mobile, course, gender FROM admissions ORDER BY id DESC");
+$stmt->execute();
+$res = $stmt->get_result();
+$stmt->close();
 if ($res) {
     while ($row = $res->fetch_assoc()) {
         $admissions[] = $row;

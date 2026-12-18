@@ -2,7 +2,7 @@
 require_once "db.php";
 
 function sanitizeInput($data) {
-    return htmlspecialchars(trim($data), ENT_QUOTES, "UTF-8");
+    return trim($data);
 }
 
 $errors = [];
@@ -123,12 +123,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <section class="dashboard-card" style="margin-top: 20px;">
                 <h3>Submitted Student Details</h3>
-                <p><strong>Student Name:</strong> <?php echo $student_name; ?></p>
-                <p><strong>Roll Number:</strong> <?php echo $roll_number; ?></p>
-                <p><strong>Email Address:</strong> <?php echo $email; ?></p>
-                <p><strong>Mobile Number:</strong> <?php echo $mobile; ?></p>
-                <p><strong>Gender:</strong> <?php echo $gender; ?></p>
-                <p><strong>Course:</strong> <?php echo $course; ?></p>
+                <p><strong>Student Name:</strong> <?php echo htmlspecialchars($student_name, ENT_QUOTES, "UTF-8"); ?></p>
+                <p><strong>Roll Number:</strong> <?php echo htmlspecialchars($roll_number, ENT_QUOTES, "UTF-8"); ?></p>
+                <p><strong>Email Address:</strong> <?php echo htmlspecialchars($email, ENT_QUOTES, "UTF-8"); ?></p>
+                <p><strong>Mobile Number:</strong> <?php echo htmlspecialchars($mobile, ENT_QUOTES, "UTF-8"); ?></p>
+                <p><strong>Gender:</strong> <?php echo htmlspecialchars($gender, ENT_QUOTES, "UTF-8"); ?></p>
+                <p><strong>Course:</strong> <?php echo htmlspecialchars($course, ENT_QUOTES, "UTF-8"); ?></p>
             </section>
 
             <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
